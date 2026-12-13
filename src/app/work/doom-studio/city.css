@@ -80,6 +80,14 @@
   height: 100%;
   object-fit: cover;
 }
+/* Keep the sky continuous with the header. The highest artwork starts at 35%. */
+:where(.ds-city) .dc-view::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 33%;
+  background: linear-gradient(var(--orange) 45%, transparent);
+}
 :where(.ds-city) .dc-view video {
   background: transparent;
 }
