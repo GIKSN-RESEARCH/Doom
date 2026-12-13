@@ -195,6 +195,54 @@
 .brandNav .inner {
   padding-top: 52px;
 }
+.chapterNav {
+  position: relative;
+  z-index: 1;
+}
+.chapterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: clamp(14px, 1.14cqw, 25px);
+  font-weight: 540;
+  letter-spacing: -0.028em;
+}
+.chapterBar .logo {
+  width: clamp(148px, 14cqw, 330px);
+  min-height: 44px;
+  padding: 0;
+}
+.chapterNav .dialog {
+  font: 400 16px/1.5 var(--font-text);
+}
+.chapterBar .toggle {
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+}
+.chapterBar .toggle span {
+  left: 10px;
+  top: 18px;
+  width: 24px;
+}
+.chapterBar .toggle span:last-child {
+  top: 25px;
+}
+@container (max-width: 680px) {
+  .chapterBar {
+    font-size: clamp(12px, 3.4cqw, 17px);
+    gap: 8px;
+  }
+  .chapterBar .logo {
+    width: 34cqw;
+  }
+}
+@container (min-width: 681px) {
+  .chapterBar .toggle {
+    display: none;
+  }
+}
 .back {
   display: flex;
   align-items: center;

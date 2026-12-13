@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import ScanGridButton from "@/components/originkit/ui/scan-grid-button";
+import { caseStudyLink } from "@/content/doom-studio";
 import { showShippedWork } from "@/content/visibility";
 
 export interface NavLinkItem {
@@ -22,6 +23,7 @@ interface NavbarProps {
 const DEFAULT_LINKS: NavLinkItem[] = [
   { label: "Services", href: "/#services" },
   ...(showShippedWork ? [{ label: "Work", href: "/#work" }] : []),
+  caseStudyLink,
   { label: "Readings", href: "/reading" },
   { label: "Approach", href: "/#process" },
   { label: "Pricing", href: "/#pricing" },
@@ -77,7 +79,7 @@ export function Navbar({
 
         {/* Center: Desktop Navigation Links (Visible on md+) */}
         <nav
-          className="hidden md:flex items-center gap-8 lg:gap-10"
+          className="hidden lg:flex items-center gap-6 xl:gap-10"
           aria-label="Main Navigation"
         >
           {links.map((link) => {
@@ -149,7 +151,7 @@ export function Navbar({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
-            className="flex md:hidden h-10 w-10 items-center justify-center rounded-none border border-white/20 bg-white/5 text-white transition-colors hover:bg-white/10"
+            className="flex lg:hidden h-10 w-10 items-center justify-center rounded-none border border-white/20 bg-white/5 text-white transition-colors hover:bg-white/10"
           >
             {mobileMenuOpen ? (
               <X className="size-5" />
@@ -169,7 +171,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24, ease: "easeInOut" }}
-            className="fixed inset-0 top-[61px] z-50 flex flex-col justify-between px-6 pb-8 pt-6 backdrop-blur-2xl md:hidden overflow-y-auto text-[#fff2f2]"
+            className="fixed inset-0 top-[61px] z-50 flex flex-col justify-between px-6 pb-8 pt-6 backdrop-blur-2xl lg:hidden overflow-y-auto text-[#fff2f2]"
             style={{
               background:
                 "radial-gradient(circle at 50% 15%, #4b1426 0%, #300c17 100%)",

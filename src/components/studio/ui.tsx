@@ -62,17 +62,27 @@ export function DooGlyph({
 export function Logo({
   className = "",
   width = 144,
+  tone = "primary",
 }: {
   className?: string;
   width?: number;
+  tone?: "primary" | "ink" | "white";
 }) {
   return (
     <Image
-      src="/brand/logo-horizontal.svg"
+      src={
+        tone === "primary"
+          ? "/brand/logo-horizontal.svg"
+          : `/brand-kit/01-logo/horizontal/doom-studio-horizontal-mono-${tone}.svg`
+      }
       alt="Doom Studio"
       width={width}
       height={Math.round((width * 84) / 506.63)}
-      style={{ width, height: "auto", maxWidth: "100%" }}
+      style={
+        tone === "primary"
+          ? { width, height: "auto", maxWidth: "100%" }
+          : undefined
+      }
       className={`${styles.logo} ${className}`}
       unoptimized
     />

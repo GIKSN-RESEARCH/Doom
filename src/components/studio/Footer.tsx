@@ -2,14 +2,18 @@ import { footerColumns, site } from "@/lib/content";
 import { Logo } from "./ui";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export function Footer({ innerPage = false }: { innerPage?: boolean }) {
   const { footer } = site;
   return (
     <footer id="footer" className={styles.footer}>
       <div className={`container ${styles.body}`}>
         <div className={styles.top}>
           <div className={styles.brand}>
-            <a href="#top" className={styles.logo} aria-label="Doom Studio home">
+            <a
+              href={innerPage ? "/" : "#top"}
+              className={styles.logo}
+              aria-label="Doom Studio home"
+            >
               <Logo width={160} />
             </a>
             <p className={styles.tagline}>{footer.tagline}</p>
@@ -19,7 +23,10 @@ export function Footer() {
               <div className={styles.column} key={column.title}>
                 <span className={styles.heading}>{column.title}</span>
                 {column.links.map(([label, href]) => (
-                  <a href={href} key={label}>
+                  <a
+                    href={innerPage && href.startsWith("#") ? `/${href}` : href}
+                    key={label}
+                  >
                     {label}
                   </a>
                 ))}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cityProject } from "@/content/doom-studio";
 import { site } from "@/lib/content";
 import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
@@ -8,7 +9,8 @@ export const PUBLIC_PAGES: readonly {
   path: string;
   lastModified?: string;
 }[] = [
-  { path: "/", lastModified: "2026-11-25" },
+  { path: "/", lastModified: "2026-12-12" },
+  { path: cityProject.href, lastModified: "2026-12-12" },
   { path: "/brand-kit", lastModified: "2026-11-25" },
   { path: "/reading" },
   { path: "/updates" },
@@ -41,6 +43,13 @@ export function studioStructuredData() {
         },
         founder: { "@id": founderId },
         sameAs: [site.links.studioX],
+        email: site.links.email.replace(/^mailto:/, "").split("?")[0],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: site.links.email.replace(/^mailto:/, "").split("?")[0],
+          url: `${SITE_ORIGIN}/#contact`,
+        },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Doom Studio services",
@@ -72,6 +81,7 @@ export function studioStructuredData() {
         name: SITE_NAME,
         url: `${SITE_ORIGIN}/`,
         inLanguage: "en",
+        description: site.meta.description,
         publisher: { "@id": organizationId },
       },
     ],

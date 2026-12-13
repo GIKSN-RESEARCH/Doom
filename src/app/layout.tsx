@@ -53,6 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@thedoomstudio",
     title: site.meta.title,
     description: site.meta.description,
     images: [site.meta.ogImage],
@@ -89,6 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${interTight.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <body>

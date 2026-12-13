@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { ContactLinks, NavItem } from "@/lib/content";
 import { Arrow, Logo } from "./ui";
 import { ContactMenu } from "./ContactMenu";
@@ -15,12 +15,15 @@ export function Nav({
   cta,
   contactLinks,
   innerPage = false,
+  children,
 }: {
   items: NavItem[];
   cta: string;
   contactLinks: ContactLinks;
   innerPage?: boolean;
+  children?: ReactNode;
 }) {
+  const menuBreakpoint = children ? 681 : 961;
   const [active, setActive] = useState(items[0]?.href);
   const [menuState, setMenuState] = useState<MenuState>("closed");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -64,7 +67,8 @@ export function Nav({
     const previous = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     const navigation = performance.getEntriesByType("navigation")[0] as
-      PerformanceNavigationTiming | undefined;
+      | PerformanceNavigationTiming
+      | undefined;
     let resetFrame = 0;
     if (navigation?.type === "reload") {
       if (window.location.hash) {
@@ -89,6 +93,7 @@ export function Nav({
   useEffect(() => {
     if (innerPage) return;
     const sections = items
+      .filter(({ href }) => href.startsWith("#"))
       .map(({ href }) => document.querySelector(href))
       .filter((section): section is Element => Boolean(section));
     const visible = new Map<string, number>();
@@ -112,7 +117,7 @@ export function Nav({
   }, [items, innerPage]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 961px)");
+    const desktop = window.matchMedia(`(min-width: ${menuBreakpoint}px)`);
     const handleResize = () => {
       if (desktop.matches) finishClose();
     };
@@ -122,44 +127,64 @@ export function Nav({
       if (closeTimer.current) clearTimeout(closeTimer.current);
       cancelAnimationFrame(openFrame.current);
     };
-  }, [finishClose]);
+  }, [finishClose, menuBreakpoint]);
 
   return (
-    <header className={`${styles.nav} ${innerPage ? styles.brandNav : ""}`}>
-      <div className={`container ${styles.inner}`}>
+    <header
+      className={
+        children
+          ? styles.chapterNav
+          : `${styles.nav} ${innerPage ? styles.brandNav : ""}`
+      }
+    >
+      <div
+        className={children ? styles.chapterBar : `container ${styles.inner}`}
+      >
         <a
           className={styles.logo}
           href={innerPage ? "/" : "#top"}
           aria-label="Doom Studio home"
         >
-          <Logo width={innerPage ? 260 : 144} />
+          <Logo
+            width={innerPage ? 260 : 144}
+            tone={children ? "ink" : "primary"}
+          />
         </a>
-        <div className={styles.desktop}>
-          {innerPage ? (
-            <Link className={styles.back} href="/">
-              Back to studio <Arrow size={16} />
-            </Link>
-          ) : (
-            <>
-              <nav
-                className={styles.segments}
-                aria-label="Primary"
-              >
-                {items.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className={active === item.href ? styles.active : undefined}
-                    aria-current={active === item.href ? "location" : undefined}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-              <ContactMenu {...contactLinks} label={cta} />
-            </>
-          )}
-        </div>
+        {children ?? (
+          <div className={styles.desktop}>
+            {innerPage ? (
+              <Link className={styles.back} href="/">
+                Back to studio <Arrow size={16} />
+              </Link>
+            ) : (
+              <>
+                <nav className={styles.segments} aria-label="Primary">
+                  {items.map((item) =>
+                    item.href.startsWith("#") ? (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        className={
+                          active === item.href ? styles.active : undefined
+                        }
+                        aria-current={
+                          active === item.href ? "location" : undefined
+                        }
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link key={item.href} href={item.href}>
+                        {item.label}
+                      </Link>
+                    ),
+                  )}
+                </nav>
+                <ContactMenu {...contactLinks} label={cta} />
+              </>
+            )}
+          </div>
+        )}
         <button
           ref={opener}
           className={styles.toggle}

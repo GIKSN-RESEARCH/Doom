@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { cityProject } from "@/content/doom-studio";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -61,11 +63,12 @@ export function SpiralDiary({
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
 
   // Combined and sorted entries with page numbers
-  const allEntries: DiaryEntry[] = useMemo(() => {
+  const diaryEntries: DiaryEntry[] = useMemo(() => {
     const list: DiaryEntry[] = [];
     let p = 1;
 
     caseStudies.forEach((cs) => {
+      if (cs.slug === cityProject.slug) return;
       list.push({
         kind: "case-study",
         item: cs,
@@ -99,14 +102,21 @@ export function SpiralDiary({
     return list.sort((a, b) => b.date.getTime() - a.date.getTime());
   }, [caseStudies, articles, updates]);
 
+  // The illustrated case has its own route and no dated diary page.
+  const allEntries = useMemo(
+    () => [{ kind: "project" as const, item: cityProject }, ...diaryEntries],
+    [diaryEntries],
+  );
+  const studyCount = allEntries.filter(
+    ({ kind }) => kind === "project" || kind === "case-study",
+  ).length;
+
   // Unique tags across all entries
   const allTags = useMemo(() => {
     const set = new Set<string>();
-    caseStudies.forEach((cs) => cs.tags.forEach((t) => set.add(t)));
-    articles.forEach((a) => a.tags.forEach((t) => set.add(t)));
-    updates.forEach((u) => u.tags.forEach((t) => set.add(t)));
+    allEntries.forEach(({ item }) => item.tags.forEach((t) => set.add(t)));
     return Array.from(set);
-  }, [caseStudies, articles, updates]);
+  }, [allEntries]);
 
   // Flagship spotlight article
   const spotlightArticle = useMemo(() => {
@@ -117,7 +127,7 @@ export function SpiralDiary({
   const filteredEntries = useMemo(() => {
     return allEntries.filter((entry) => {
       // Tab filter
-      if (activeTab === "case-studies" && entry.kind !== "case-study") return false;
+      if (activeTab === "case-studies" && entry.kind !== "case-study" && entry.kind !== "project") return false;
       if (activeTab === "articles" && entry.kind !== "article") return false;
       if (activeTab === "updates" && entry.kind !== "update") return false;
 
@@ -134,6 +144,10 @@ export function SpiralDiary({
         const q = searchQuery.toLowerCase();
         const titleMatch = entry.item.title.toLowerCase().includes(q);
         const tagMatch = entry.item.tags.some((t) => t.toLowerCase().includes(q));
+        if (entry.kind === "project") {
+          const { name, type, summary, scope } = entry.item;
+          return titleMatch || tagMatch || [name, type, summary, scope].join(" ").toLowerCase().includes(q);
+        }
         const bodyMatch =
           entry.kind === "case-study"
             ? (entry.item.outcomeLine + " " + entry.item.bottleneck).toLowerCase().includes(q)
@@ -150,8 +164,8 @@ export function SpiralDiary({
   // Active full entry
   const currentEntry = useMemo(() => {
     if (!selectedEntryId) return null;
-    return allEntries.find((e) => `${e.kind}-${e.item.id}` === selectedEntryId) || null;
-  }, [allEntries, selectedEntryId]);
+    return diaryEntries.find((e) => `${e.kind}-${e.item.id}` === selectedEntryId) || null;
+  }, [diaryEntries, selectedEntryId]);
 
   // Scroll to top when switching view
   useEffect(() => {
@@ -160,10 +174,10 @@ export function SpiralDiary({
 
   // Navigate to prev/next entry
   const currentIndex = currentEntry
-    ? allEntries.findIndex((e) => `${e.kind}-${e.item.id}` === selectedEntryId)
+    ? diaryEntries.findIndex((e) => `${e.kind}-${e.item.id}` === selectedEntryId)
     : -1;
-  const prevEntry = currentIndex > 0 ? allEntries[currentIndex - 1] : null;
-  const nextEntry = currentIndex < allEntries.length - 1 ? allEntries[currentIndex + 1] : null;
+  const prevEntry = currentIndex > 0 ? diaryEntries[currentIndex - 1] : null;
+  const nextEntry = currentIndex < diaryEntries.length - 1 ? diaryEntries[currentIndex + 1] : null;
 
   return (
     <div className="relative mx-auto w-full max-w-[1520px] my-auto">
@@ -339,7 +353,7 @@ export function SpiralDiary({
                         useHandwriting ? "font-handwriting" : "font-sans text-base sm:text-lg text-black/75"
                       }`}
                     >
-                      A chronological index of studio essays, client case studies, and bottleneck dispatches.
+                      A chronological index of studio essays, case studies, and bottleneck dispatches.
                       Click any entry below to flip to its complete diary page.
                     </p>
 
@@ -368,7 +382,7 @@ export function SpiralDiary({
                       <div className="flex flex-wrap items-center gap-1.5">
                         {[
                           { id: "all", label: "All Dispatches", count: allEntries.length },
-                          { id: "case-studies", label: "Case Studies", count: caseStudies.length },
+                          { id: "case-studies", label: "Case Studies", count: studyCount },
                           { id: "articles", label: "Studio Essays", count: articles.length },
                           { id: "updates", label: "Changelog", count: updates.length },
                         ].map((tab) => {
@@ -409,6 +423,37 @@ export function SpiralDiary({
                     </div>
 
                     {filteredEntries.map((entry) => {
+                      if (entry.kind === "project") {
+                        const project = entry.item;
+                        return (
+                          <Link
+                            key={project.slug}
+                            href={project.href}
+                            className="group flex flex-col items-start gap-5 border-b border-black/10 pb-6 no-underline sm:flex-row sm:items-center"
+                          >
+                            <Image
+                              src={project.cover}
+                              alt={project.coverAlt}
+                              width={1200}
+                              height={630}
+                              className="h-auto w-full rounded-lg sm:w-2/5"
+                              unoptimized
+                            />
+                            <div>
+                              <p className="font-mono text-xs text-[#7e1c36]">
+                                {project.name} · {project.type}
+                              </p>
+                              <h3 className={`my-1 font-bold text-[#1c0810] group-hover:underline ${useHandwriting ? "font-handwriting text-[28px]" : "font-heading text-xl"}`}>
+                                {project.title} <span aria-hidden="true">→</span>
+                              </h3>
+                              <p className={useHandwriting ? "font-handwriting text-xl" : "text-sm"}>
+                                {project.summary}
+                              </p>
+                              <p className="mt-2 text-xs text-black/70">{project.scope}</p>
+                            </div>
+                          </Link>
+                        );
+                      }
                       const entryKey = `${entry.kind}-${entry.item.id}`;
                       const monthStr = entry.date.toLocaleDateString("en-US", {
                         month: "short",
@@ -966,8 +1011,8 @@ export function SpiralDiary({
                   <span className="font-bold text-[#4b1426]">{allEntries.length}</span>
                 </div>
                 <div className="flex items-center justify-between text-black/70">
-                  <span>Client Case Studies:</span>
-                  <span className="font-bold text-black">{caseStudies.length}</span>
+                  <span>Case Studies:</span>
+                  <span className="font-bold text-black">{studyCount}</span>
                 </div>
                 <div className="flex items-center justify-between text-black/70">
                   <span>Studio Essays:</span>

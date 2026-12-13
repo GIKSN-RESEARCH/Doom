@@ -1,4 +1,5 @@
 import content from "@/content/site.json";
+import { caseStudyLink } from "@/content/doom-studio";
 import { showShippedWork } from "@/content/visibility";
 
 export const site = content;
@@ -13,9 +14,10 @@ export const contactLinks = {
 };
 export type ContactLinks = typeof contactLinks;
 
-export const navItems = site.nav.items.filter(
-  ({ href }) => showShippedWork || href !== "#work",
-);
+export const navItems = [
+  ...site.nav.items.filter(({ href }) => showShippedWork || href !== "#work"),
+  caseStudyLink,
+];
 
 export const footerColumns = site.footer.columns
   .map((column) => ({

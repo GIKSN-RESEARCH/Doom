@@ -2,5 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function GET(request: NextRequest) {
-  return NextResponse.redirect(new URL("/reading", request.url));
+  const destination = request.nextUrl.clone();
+  destination.pathname = "/reading";
+  return NextResponse.redirect(destination, 308);
 }
