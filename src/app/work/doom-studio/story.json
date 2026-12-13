@@ -1,0 +1,68 @@
+{
+  "chapters": {
+    "what": {
+      "number": "01",
+      "label": "What we made",
+      "headline": ["One city,", "four views."],
+      "paragraphs": [
+        "We design and build software for AI startups. For our own identity, we wanted people to see both sides of that work in a single image.",
+        "We kept the Doom Studio mark, typefaces and colours. Then we drew a city in code. The view starts at the waterfront, tilts up between the towers, climbs to the rooftops and follows the last train across town."
+      ]
+    },
+    "why": {
+      "number": "02",
+      "label": "Why a city",
+      "headline": ["Keep the sun.", "Move the camera."],
+      "paragraphs": [
+        "The skyline gave us a homepage. But what would we post the next day?",
+        "A close crop of the waterfront loses the horizon. A tiny version loses the windows. So we gave each format its own vantage point. On a phone, a dish cuts across a white sun. In a wide frame, a train races past an orange one. The circle is the detail you can pick out in both."
+      ]
+    },
+    "how": {
+      "number": "03",
+      "label": "How we drew it",
+      "headline": ["Thirteen towers.", "One vanishing", "point."],
+      "paragraphs": [
+        "For High rise, we put the viewer on the pavement and tilted the street grid by 22 degrees. The vertical edges of all thirteen towers converge just off the centre of the sun.",
+        "We wrote a function to place the windows along those lines. Each tower has its own seed, a number that determines which rooms light up. We could move a building and redraw the scene without reshuffling every light."
+      ]
+    },
+    "colour": {
+      "number": "04",
+      "label": "Colour and type",
+      "headline": ["A day in", "three colours."],
+      "paragraphs": [
+        "Bone gives us morning light. Doom Orange fills the afternoon sky. At night we use Ink for the city and put the orange back into the windows.",
+        "Inter Tight carries the big headlines. Inter handles the longer reading. Geist Mono sets times and small details, borrowing the even spacing of a departure board."
+      ]
+    },
+    "lights": {
+      "number": "05",
+      "label": "Pictograms",
+      "headline": ["A station sign,", "up close."],
+      "paragraphs": [
+        "The train gave us a way to draw at the smallest scale. We treated each symbol as a departure display with 25 rows and 25 columns. A dot could be lit or dark.",
+        "Would the two openings in our mark still read at that size? Once we could see both clearly, we drew the other eight symbols, from a swift in flight to a suspension bridge."
+      ]
+    },
+    "film": {
+      "number": "06",
+      "label": "Motion and sound",
+      "headline": ["The last", "train home."],
+      "paragraphs": [
+        "In the waterfront loop, the train, the flock and the reflections each move at a different pace. Watch the water under the sun. Its bright marks stretch and contract as the train crosses the bridge.",
+        "For the film, we wrote a two-note station call and built the rhythm around the sound of the rails. At 120 beats per minute, each two-second scene lasts one bar. Eight bars take us from daylight to the same waterfront after dark."
+      ]
+    },
+    "use": {
+      "number": "07",
+      "label": "The result",
+      "headline": ["From the homepage", "to the feed."],
+      "paragraphs": [
+        "We paired a daylight homepage concept with a night version for mobile. Both leave the sky clear for the headline and keep the city at the foot of the screen.",
+        "For the three City Studies posts, we paired each scene with a title and a symbol. On the rooftop cover, the giant dish appears again beside the words “On air”, this time small enough to fit on a station sign."
+      ]
+    }
+  },
+  "filmDescription": "A two-note chime opens over the Doom Studio skyline. The view tilts up between towers. A train passes, then a rooftop dish turns across the sun. An electronic beat and rail sounds accompany a sequence of small illuminated symbols. The lights form the studio mark. The words “Design and engineering for AI startups.” appear on orange. The chime returns as the city darkens. The final frame reads “Doom Studio” and “thedoomstudio.com”."
+}
